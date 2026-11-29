@@ -15,7 +15,7 @@ function clearerFor(ctx: ExtensionContext): ScreenClearer {
 export function clearscreenExtensionWith(settings: Settings) {
   return (pi: Pick<ExtensionAPI, "on" | "registerCommand">) => {
     pi.registerCommand("clearscreen", {
-      description: "Clear the screen and scrollback, keeping the session and its context",
+      description: "Clear the screen, keeping the scrollback, the session and its context",
       handler: (_args, ctx) => clearerFor(ctx).clear(),
     });
 
