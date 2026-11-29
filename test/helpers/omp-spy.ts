@@ -5,12 +5,12 @@ export class OmpSpy {
   private readonly handlers = new Map<string, Handler>();
   private readonly commands = new Map<string, Command>();
 
-  on(name: string, handler: Handler): void {
-    this.handlers.set(name, handler);
+  on(name: string, handler: (event: never, context: never) => unknown): void {
+    this.handlers.set(name, handler as Handler);
   }
 
-  registerCommand(name: string, command: Command): void {
-    this.commands.set(name, command);
+  registerCommand(name: string, command: { handler: (args: string, context: never) => unknown }): void {
+    this.commands.set(name, command as Command);
   }
 
   startSession(context: object): unknown {
