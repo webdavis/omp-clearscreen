@@ -49,7 +49,7 @@ Alternatively, you can configure it in your `~/.omp/plugins/omp-plugins.lock.jso
 ## Develop
 
 ```sh
-bun install
+bun install                # installs the dependencies listed in package.json
 bun test                   # runs every test
 bun test test/unit         # runs only the isolated tests, which load nothing from omp
 bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
