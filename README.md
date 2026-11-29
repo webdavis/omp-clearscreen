@@ -50,8 +50,11 @@ Alternatively, you can configure it in your `~/.omp/plugins/omp-plugins.lock.jso
 
 ```sh
 bun install
-bun test           # the fast tests, which load nothing from omp
-bun run test:all   # also the tests that run omp's own code
-bun run check      # typecheck
-bun run format     # format with Prettier
+bun test                   # runs every test
+bun test test/unit         # runs only the isolated tests, which load nothing from omp
+bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
+bun test test/omp          # runs only the tests that load omp's real code
+bun run check              # runs the TypeScript compiler's type-checker on the code in src
+bun run format             # formats with Prettier, rewriting the files
+bun run format:check       # checks the formatting without changing any file
 ```
