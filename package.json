@@ -1,7 +1,7 @@
 {
   "name": "@webdavis/omp-clearscreen",
   "version": "0.1.0",
-  "description": "Clear omp's screen with Ctrl+L, keeping the scrollback, the session and its context.",
+  "description": "Clear omp's screen with Ctrl+\\, keeping the scrollback, the session and its context.",
   "keywords": [
     "omp",
     "oh-my-pi",
@@ -31,7 +31,7 @@
     "settings": {
       "key": {
         "type": "string",
-        "default": "ctrl+l",
+        "default": "ctrl+\\",
         "description": "The key that clears the screen, named as in omp's keybindings.yml"
       }
     }
