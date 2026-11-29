@@ -57,4 +57,5 @@ bun test test/omp          # runs only the tests that load omp's real code
 bun run check              # runs the TypeScript compiler's type-checker on the code in src and test
 bun run format             # formats with Prettier, rewriting the files
 bun run format:check       # checks the formatting without changing any file
+bun run verify             # runs what CI runs: the tests, the type-checker and the format check
 ```
