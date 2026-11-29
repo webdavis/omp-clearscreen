@@ -54,7 +54,7 @@ bun test                   # runs every test
 bun test test/unit         # runs only the isolated tests, which load nothing from omp
 bun test test/integration  # runs only the integration tests, which exercise the whole extension against a fake omp
 bun test test/omp          # runs only the tests that load omp's real code
-bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src and test
+bun run typechecker        # runs the TypeScript compiler's type-checker on the code in src/ and test/
 bun run format             # formats with Prettier, rewriting the files
 bun run format:check       # checks the formatting without changing any file
 bun run verify             # runs what CI runs: the tests, the type-checker and the format check
