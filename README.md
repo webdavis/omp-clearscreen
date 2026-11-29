@@ -11,7 +11,7 @@ you need to see what was on the screen before, just scroll up and it's still the
 ## Requirements
 
 - The extension requires omp 19.2+
-- The keyboard shortcut clears the screen only while the prompt has the keyboard (e.g. the `keyWindow`)
+- The keyboard shortcut clears the screen only while the prompt has the keyboard
 
 ## Install
 
