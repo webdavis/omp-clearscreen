@@ -1,8 +1,17 @@
 # omp-clearscreen
 
-Press `Ctrl+\` in [omp](https://github.com/can1357/oh-my-pi) to clear the screen. The messages move up into the terminal's scrollback, where you can still scroll back to them.
+Press `Ctrl+\`, or run the `/clearscreen` command in [omp](https://github.com/can1357/oh-my-pi) to clear the screen.
 
-The session and the model's context are kept. This is not related to omp's own `/clear`, which drops the context.
+`/clearscreen` works just like the `clear` command does in a Bash terminal. The messages move up into the terminal's
+scrollback. If you need to see what was on the screen before, just scroll up and it's still there.
+
+> The session and the model's context are kept. This is not related to omp's own `/clear`, which drops the context from
+> your session.
+
+## Requirements
+
+- The extension requires omp 19.2+
+- The keyboard shortcut clears the screen only while the prompt has the keyboard (e.g. the `keyWindow`)
 
 ## Install
 
@@ -12,27 +21,30 @@ omp plugin install npm:@webdavis/omp-clearscreen
 
 Restart omp after the install.
 
-## Use
+## Usage
 
 Press `Ctrl+\`, or run `/clearscreen`.
 
-While a response is running, the extension shows a warning and clears nothing.
+> [!NOTE]
+> If you run clearscreen while a response is running, the extension shows a warning and clears nothing.
 
-## Choose the key
+## Configuring a different key binding
 
-`Ctrl+\` is the default. To clear the screen with another key, set it and restart omp:
+`Ctrl+\` is the default. To clear the screen with another key, set it and then restart omp:
 
 ```sh
-omp plugin config set @webdavis/omp-clearscreen key alt+x
+omp plugin config set @webdavis/omp-clearscreen key ctrl+l
 ```
 
-Name the key the way omp's `keybindings.yml` does, such as `alt+x` or `ctrl+shift+k`, with its modifiers in the order `ctrl`, `alt`, `shift`, `super`. A name omp does not know clears nothing. `/clearscreen` works whichever key is set.
+Alternatively, you can configure it in your `~/.omp/plugins/omp-plugins.lock.json` file, like so:
 
-## Limits
-
-- The extension needs omp 19.2 or later.
-- The key clears the screen only while the prompt has the keyboard.
-- A key omp already uses clears nothing, because omp answers its own keys first.
+```json
+"settings": {
+  "@webdavis/omp-clearscreen": {
+    "key": "ctrl+l"
+  }
+}
+```
 
 ## Develop
 
@@ -43,5 +55,3 @@ bun run test:all   # also the tests that run omp's own code
 bun run check      # typecheck
 bun run format     # format with Prettier
 ```
-
-The idea comes from [pi-clear-hotkey](https://pi.dev/packages/@jetserge/pi-clear-hotkey) for Pi.
