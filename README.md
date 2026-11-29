@@ -2,8 +2,8 @@
 
 Press `Ctrl+\`, or run the `/clearscreen` command in [omp](https://github.com/can1357/oh-my-pi) to clear the screen.
 
-`/clearscreen` works just like the `clear` command does in a Bash terminal. The messages move up into the terminal's
-scrollback. If you need to see what was on the screen before, just scroll up and it's still there.
+`/clearscreen` works just like `Ctrl+L` does in a Bash terminal. The messages move up into the terminal's scrollback. If
+you need to see what was on the screen before, just scroll up and it's still there.
 
 > The session and the model's context are kept. This is not related to omp's own `/clear`, which drops the context from
 > your session.
@@ -11,7 +11,7 @@ scrollback. If you need to see what was on the screen before, just scroll up and
 ## Requirements
 
 - The extension requires omp 19.2+
-- The keyboard shortcut clears the screen only while the prompt has the keyboard (e.g. the `keyWindow`)
+- The keyboard shortcut clears the screen only while the prompt has the keyboard
 
 ## Install
 
@@ -30,7 +30,7 @@ Press `Ctrl+\`, or run `/clearscreen`.
 
 ## Configuring a different key binding
 
-`Ctrl+\` is the default. To clear the screen with another key, set it and then restart omp:
+`Ctrl+\` is the default. To clear the screen with another key, set it and then start a new session or restart omp:
 
 ```sh
 omp plugin config set @webdavis/omp-clearscreen key ctrl+l

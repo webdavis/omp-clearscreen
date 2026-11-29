@@ -4,11 +4,11 @@ import { ContextSpy } from "../helpers/context-spy.ts";
 import { OmpSpy } from "../helpers/omp-spy.ts";
 import { SettingsSpy } from "../helpers/settings-spy.ts";
 
-test("ctrl+l from the prompt clears the screen", async () => {
+test("the clear key from the prompt clears the screen", async () => {
   const { omp, context } = makeSUT();
   await omp.startSession(context);
 
-  context.keyArrives("ctrl+l");
+  context.keyArrives("ctrl+\\");
 
   expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
 });
@@ -31,24 +31,24 @@ test("a key other than the clear key reaches the prompt", async () => {
   expect(context.keysPassedOn).toEqual(["ctrl+k"]);
 });
 
-test("ctrl+l still clears the screen after omp switches session", async () => {
+test("the clear key still clears the screen after omp switches session", async () => {
   const { omp, context } = makeSUT();
   await omp.startSession(context);
   context.ompDropsKeyHandlers();
   await omp.switchSession(context);
 
-  context.keyArrives("ctrl+l");
+  context.keyArrives("ctrl+\\");
 
   expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
 });
 
-test("ctrl+l still clears the screen after omp branches the session", async () => {
+test("the clear key still clears the screen after omp branches the session", async () => {
   const { omp, context } = makeSUT();
   await omp.startSession(context);
   context.ompDropsKeyHandlers();
   await omp.branchSession(context);
 
-  context.keyArrives("ctrl+l");
+  context.keyArrives("ctrl+\\");
 
   expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
 });
@@ -80,7 +80,7 @@ test("the clearscreen command does not read the key setting", async () => {
 
 const A_SCREEN_OF_BLANK_ROWS = new Array(new ContextSpy().terminalRows).fill("");
 
-function makeSUT(key = "ctrl+l") {
+function makeSUT(key = "ctrl+\\") {
   const omp = new OmpSpy();
   const context = new ContextSpy();
   const settings = new SettingsSpy(key);
