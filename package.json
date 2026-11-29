@@ -31,7 +31,7 @@
     "settings": {
       "key": {
         "type": "string",
-        "default": "ctrl+l",
+        "default": "ctrl+\\",
         "description": "The key that clears the screen, named as in omp's keybindings.yml"
       }
     }
