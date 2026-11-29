@@ -30,7 +30,7 @@ Press `Ctrl+\`, or run `/clearscreen`.
 
 ## Configuring a different key binding
 
-`Ctrl+\` is the default. To clear the screen with another key, set it and then restart omp:
+`Ctrl+\` is the default. To clear the screen with another key, set it and then start a new session or restart omp:
 
 ```sh
 omp plugin config set @webdavis/omp-clearscreen key ctrl+l

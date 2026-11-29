@@ -32,7 +32,7 @@
       "key": {
         "type": "string",
         "default": "ctrl+\\",
-        "description": "The key that clears the screen. Restart omp after changing it."
+        "description": "The key that clears the screen. If you change the key, it applies once you start a new session or restart omp."
       }
     }
   },
