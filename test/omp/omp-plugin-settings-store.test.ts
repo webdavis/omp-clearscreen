@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { OmpPluginSettingsStore } from "../../src/infrastructure/omp-plugin-settings-store.ts";
+import { OmpPluginSettingsStore } from "../../src/settings/omp-plugin-settings-store.ts";
 
 test("read answers the settings omp has saved for a plugin", async () => {
   const sut = makeSUT();

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, jest, test } from "bun:test";
-import { OmpScreen } from "../../../src/infrastructure/omp-screen.ts";
+import { OmpScreen } from "../../../src/screen/omp-screen.ts";
 import { ContextSpy } from "../../helpers/context-spy.ts";
 
 beforeEach(() => {

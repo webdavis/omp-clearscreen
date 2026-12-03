@@ -1,4 +1,4 @@
-import type { Screen } from "../../src/controllers/screen.ts";
+import type { Screen } from "../../src/screen/screen.ts";
 
 export class ScreenSpy implements Screen {
   readonly messages: string[] = [];

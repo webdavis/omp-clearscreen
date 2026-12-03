@@ -1,4 +1,4 @@
-import type { OmpContext } from "../../src/infrastructure/omp-screen.ts";
+import type { OmpContext } from "../../src/screen/omp-screen.ts";
 
 type Widget = (host: { size(): { columns: number; rows: number } }) => { render(width: number): readonly string[] };
 type KeyHandler = (key: { id: string }) => boolean;

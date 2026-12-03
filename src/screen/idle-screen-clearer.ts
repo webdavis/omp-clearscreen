@@ -1,5 +1,5 @@
 import type { Screen } from "./screen.ts";
-import type { ScreenClearer } from "./screen-clearer.ts";
+import type { ScreenClearer } from "../key/screen-clearer.ts";
 
 export class IdleScreenClearer implements ScreenClearer {
   constructor(private readonly screen: Screen) {}
