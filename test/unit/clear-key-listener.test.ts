@@ -1,7 +1,9 @@
 import { expect, test } from "bun:test";
 import { ClearKeyListener } from "../../src/clear-key-listener.ts";
-import { CLEAR_KEY, KeyboardStub } from "../helpers/keyboard-stub.ts";
+import { OmpKeyboard } from "../../src/omp-keyboard.ts";
 import { ScreenClearerSpy } from "../helpers/screen-clearer-spy.ts";
+
+const CLEAR_KEY = "ctrl+l";
 
 test("init does not message the clearer", () => {
   const { clearer } = makeSUT();
@@ -9,7 +11,7 @@ test("init does not message the clearer", () => {
   expect(clearer.messages).toEqual([]);
 });
 
-test("handleKey clears the screen on the key that clears", () => {
+test("handleKey clears the screen on the key it is given, named as omp names it", () => {
   const { sut, clearer } = makeSUT();
 
   sut.handleKey(CLEAR_KEY);
@@ -26,7 +28,7 @@ test("handleKey keeps the key that clears from omp", () => {
 test("handleKey ignores any other key", () => {
   const { sut, clearer } = makeSUT();
 
-  const handled = sut.handleKey("any other key");
+  const handled = sut.handleKey("ctrl+k");
 
   expect(clearer.messages).toEqual([]);
   expect(handled).toBe(false);
@@ -34,6 +36,6 @@ test("handleKey ignores any other key", () => {
 
 function makeSUT() {
   const clearer = new ScreenClearerSpy();
-  const sut = new ClearKeyListener(new KeyboardStub(), clearer);
+  const sut = new ClearKeyListener(new OmpKeyboard(CLEAR_KEY), clearer);
   return { sut, clearer };
 }
