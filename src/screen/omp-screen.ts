@@ -1,5 +1,5 @@
 import type { ExtensionContext } from "@oh-my-pi/pi-coding-agent";
-import type { Screen } from "../controllers/screen.ts";
+import type { Screen } from "./screen.ts";
 
 export type OmpContext = Pick<ExtensionContext, "isIdle"> & {
   ui: Pick<ExtensionContext["ui"], "notify" | "setWidget">;

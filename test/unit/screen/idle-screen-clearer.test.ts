@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { IdleScreenClearer } from "../../../src/controllers/idle-screen-clearer.ts";
+import { IdleScreenClearer } from "../../../src/screen/idle-screen-clearer.ts";
 import { ScreenSpy } from "../../helpers/screen-spy.ts";
 
 test("init does not message the screen", () => {

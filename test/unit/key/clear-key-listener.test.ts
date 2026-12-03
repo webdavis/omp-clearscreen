@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ClearKeyListener } from "../../../src/controllers/clear-key-listener.ts";
+import { ClearKeyListener } from "../../../src/key/clear-key-listener.ts";
 import { ScreenClearerSpy } from "../../helpers/screen-clearer-spy.ts";
 
 const CLEAR_KEY = "ctrl+l";
