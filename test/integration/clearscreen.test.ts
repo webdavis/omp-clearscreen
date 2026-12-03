@@ -22,6 +22,16 @@ test("the key set in omp's settings clears the screen", async () => {
   expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
 });
 
+test("ctrl+\\ clears the screen when omp's settings cannot be read", async () => {
+  const { omp, context, store } = makeSUT();
+  store.cannotBeRead();
+  await omp.startSession(context);
+
+  context.keyArrives("ctrl+\\");
+
+  expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
+});
+
 test("a key other than the clear key reaches the prompt", async () => {
   const { omp, context } = makeSUT();
   await omp.startSession(context);
