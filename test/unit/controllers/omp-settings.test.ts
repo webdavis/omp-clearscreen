@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { OmpSettings } from "../../src/omp-settings.ts";
-import { PluginSettingsStoreSpy } from "../helpers/plugin-settings-store-spy.ts";
+import { OmpSettings } from "../../../src/controllers/omp-settings.ts";
+import { PluginSettingsStoreSpy } from "../../helpers/plugin-settings-store-spy.ts";
 
 test("clearKey answers ctrl+\\ when no key is set", async () => {
   const { sut } = makeSUT();

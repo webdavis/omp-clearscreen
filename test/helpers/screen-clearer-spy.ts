@@ -1,4 +1,4 @@
-import type { ScreenClearer } from "../../src/screen-clearer.ts";
+import type { ScreenClearer } from "../../src/controllers/screen-clearer.ts";
 
 export class ScreenClearerSpy implements ScreenClearer {
   readonly messages: string[] = [];
