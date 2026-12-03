@@ -4,14 +4,15 @@ import { IdleScreenClearer } from "./idle-screen-clearer.ts";
 import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
 import { OmpScreen } from "./omp-screen.ts";
 import { OmpSettings } from "./omp-settings.ts";
+import type { PluginSettingsStore } from "./plugin-settings-store.ts";
 import type { ScreenClearer } from "./screen-clearer.ts";
-import type { Settings } from "./settings.ts";
 
 function clearerFor(ctx: ExtensionContext): ScreenClearer {
   return new IdleScreenClearer(new OmpScreen(ctx));
 }
 
-export function clearscreenExtensionWith(settings: Settings) {
+export function clearscreenExtensionWith(store: PluginSettingsStore) {
+  const settings = new OmpSettings(store);
   return (pi: Pick<ExtensionAPI, "on" | "registerCommand">) => {
     pi.registerCommand("clearscreen", {
       description: "Clear the screen, keeping the scrollback, the session and its context",
@@ -32,4 +33,4 @@ export function clearscreenExtensionWith(settings: Settings) {
   };
 }
 
-export default clearscreenExtensionWith(new OmpSettings(new OmpPluginSettingsStore()));
+export default clearscreenExtensionWith(new OmpPluginSettingsStore());

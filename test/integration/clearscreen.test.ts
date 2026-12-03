@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
 import { clearscreenExtensionWith } from "../../src/clearscreen.ts";
-import { OmpSettings } from "../../src/omp-settings.ts";
 import { ContextSpy } from "../helpers/context-spy.ts";
 import { OmpSpy } from "../helpers/omp-spy.ts";
 import { PluginSettingsStoreSpy } from "../helpers/plugin-settings-store-spy.ts";
@@ -86,6 +85,6 @@ function makeSUT(key?: string) {
   const context = new ContextSpy();
   const store = new PluginSettingsStoreSpy();
   if (key) store.holds({ key });
-  clearscreenExtensionWith(new OmpSettings(store))(omp);
+  clearscreenExtensionWith(store)(omp);
   return { omp, context, store };
 }
