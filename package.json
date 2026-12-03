@@ -1,7 +1,7 @@
 {
   "name": "@webdavis/omp-clearscreen",
   "version": "0.2.2",
-  "description": "Clear omp's screen, keeping the scrollback, the session and its context.",
+  "description": "Clear omp's screen and keep the scrollback, the session and its context.",
   "keywords": [
     "omp",
     "oh-my-pi",
@@ -32,7 +32,7 @@
       "key": {
         "type": "string",
         "default": "ctrl+\\",
-        "description": "The key that clears the screen. If you change the key, it applies once you start a new session or restart omp."
+        "description": "The key that clears the screen. A change applies when you start a new session or restart omp."
       }
     }
   },
