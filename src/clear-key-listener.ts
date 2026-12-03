@@ -1,15 +1,13 @@
-import type { KeyListener } from "./key-listener.ts";
-import type { Keyboard } from "./keyboard.ts";
 import type { ScreenClearer } from "./screen-clearer.ts";
 
-export class ClearKeyListener implements KeyListener {
+export class ClearKeyListener {
   constructor(
-    private readonly keyboard: Keyboard,
+    private readonly clearKey: string,
     private readonly clearer: ScreenClearer,
   ) {}
 
   handleKey(keyId: string): boolean {
-    if (!this.keyboard.isClearKey(keyId)) return false;
+    if (keyId !== this.clearKey) return false;
     void this.clearer.clear();
     return true;
   }

@@ -1,9 +1,8 @@
 import type { PluginSettingsStore } from "./plugin-settings-store.ts";
-import type { Settings } from "./settings.ts";
 
 const DEFAULT_KEY = "ctrl+\\";
 
-export class OmpSettings implements Settings {
+export class OmpSettings {
   constructor(private readonly store: PluginSettingsStore) {}
 
   async clearKey(cwd: string): Promise<string> {

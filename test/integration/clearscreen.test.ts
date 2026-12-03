@@ -2,7 +2,7 @@ import { expect, test } from "bun:test";
 import { clearscreenExtensionWith } from "../../src/clearscreen.ts";
 import { ContextSpy } from "../helpers/context-spy.ts";
 import { OmpSpy } from "../helpers/omp-spy.ts";
-import { SettingsSpy } from "../helpers/settings-spy.ts";
+import { PluginSettingsStoreSpy } from "../helpers/plugin-settings-store-spy.ts";
 
 test("the clear key from the prompt clears the screen", async () => {
   const { omp, context } = makeSUT();
@@ -18,6 +18,16 @@ test("the key set in omp's settings clears the screen", async () => {
   await omp.startSession(context);
 
   context.keyArrives("alt+k");
+
+  expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
+});
+
+test("ctrl+\\ clears the screen when omp's settings cannot be read", async () => {
+  const { omp, context, store } = makeSUT();
+  store.cannotBeRead();
+  await omp.startSession(context);
+
+  context.keyArrives("ctrl+\\");
 
   expect(context.drawScreen()).toEqual(A_SCREEN_OF_BLANK_ROWS);
 });
@@ -71,19 +81,20 @@ test("the clearscreen command clears the screen", async () => {
 });
 
 test("the clearscreen command does not read the key setting", async () => {
-  const { omp, context, settings } = makeSUT();
+  const { omp, context, store } = makeSUT();
 
   await omp.runCommand("clearscreen", context);
 
-  expect(settings.messages).toEqual([]);
+  expect(store.messages).toEqual([]);
 });
 
 const A_SCREEN_OF_BLANK_ROWS = new Array(new ContextSpy().terminalRows).fill("");
 
-function makeSUT(key = "ctrl+\\") {
+function makeSUT(key?: string) {
   const omp = new OmpSpy();
   const context = new ContextSpy();
-  const settings = new SettingsSpy(key);
-  clearscreenExtensionWith(settings)(omp);
-  return { omp, context, settings };
+  const store = new PluginSettingsStoreSpy();
+  if (key) store.holds({ key });
+  clearscreenExtensionWith(store)(omp);
+  return { omp, context, store };
 }
