@@ -1,7 +1,6 @@
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
 import { ClearKeyListener } from "./clear-key-listener.ts";
 import { IdleScreenClearer } from "./idle-screen-clearer.ts";
-import { OmpKeyboard } from "./omp-keyboard.ts";
 import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
 import { OmpScreen } from "./omp-screen.ts";
 import { OmpSettings } from "./omp-settings.ts";
@@ -22,8 +21,7 @@ export function clearscreenExtensionWith(settings: Settings) {
     const nothingToStop = () => {};
     let stopListening = nothingToStop;
     const listenForTheClearKeyInTheCurrentSession = async (_event: unknown, ctx: ExtensionContext) => {
-      const keyboard = new OmpKeyboard(await settings.clearKey(ctx.cwd));
-      const listener = new ClearKeyListener(keyboard, clearerFor(ctx));
+      const listener = new ClearKeyListener(await settings.clearKey(ctx.cwd), clearerFor(ctx));
       stopListening();
       stopListening = ctx.ui.composer?.addKeyHandler((key) => listener.handleKey(key.id)) ?? nothingToStop;
     };

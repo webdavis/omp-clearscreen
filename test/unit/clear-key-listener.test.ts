@@ -1,6 +1,5 @@
 import { expect, test } from "bun:test";
 import { ClearKeyListener } from "../../src/clear-key-listener.ts";
-import { OmpKeyboard } from "../../src/omp-keyboard.ts";
 import { ScreenClearerSpy } from "../helpers/screen-clearer-spy.ts";
 
 const CLEAR_KEY = "ctrl+l";
@@ -36,6 +35,6 @@ test("handleKey ignores any other key", () => {
 
 function makeSUT() {
   const clearer = new ScreenClearerSpy();
-  const sut = new ClearKeyListener(new OmpKeyboard(CLEAR_KEY), clearer);
+  const sut = new ClearKeyListener(CLEAR_KEY, clearer);
   return { sut, clearer };
 }
