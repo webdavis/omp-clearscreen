@@ -1,4 +1,4 @@
-import type { PluginSettingsStore } from "./plugin-settings-store.ts";
+import type { PluginSettingsStore } from "../controllers/plugin-settings-store.ts";
 
 function importOmpPluginLoaderOnFirstRead() {
   return import("@oh-my-pi/pi-coding-agent/extensibility/plugins/loader");

@@ -1,11 +1,11 @@
 import type { ExtensionAPI, ExtensionContext } from "@oh-my-pi/pi-coding-agent";
-import { ClearKeyListener } from "./clear-key-listener.ts";
-import { IdleScreenClearer } from "./idle-screen-clearer.ts";
-import { OmpPluginSettingsStore } from "./omp-plugin-settings-store.ts";
-import { OmpScreen } from "./omp-screen.ts";
-import { OmpSettings } from "./omp-settings.ts";
-import type { PluginSettingsStore } from "./plugin-settings-store.ts";
-import type { ScreenClearer } from "./screen-clearer.ts";
+import { ClearKeyListener } from "./controllers/clear-key-listener.ts";
+import { IdleScreenClearer } from "./controllers/idle-screen-clearer.ts";
+import { OmpPluginSettingsStore } from "./infrastructure/omp-plugin-settings-store.ts";
+import { OmpScreen } from "./infrastructure/omp-screen.ts";
+import { OmpSettings } from "./controllers/omp-settings.ts";
+import type { PluginSettingsStore } from "./controllers/plugin-settings-store.ts";
+import type { ScreenClearer } from "./controllers/screen-clearer.ts";
 
 function clearerFor(ctx: ExtensionContext): ScreenClearer {
   return new IdleScreenClearer(new OmpScreen(ctx));

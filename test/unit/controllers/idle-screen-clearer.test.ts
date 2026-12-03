@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { IdleScreenClearer } from "../../src/idle-screen-clearer.ts";
-import { ScreenSpy } from "../helpers/screen-spy.ts";
+import { IdleScreenClearer } from "../../../src/controllers/idle-screen-clearer.ts";
+import { ScreenSpy } from "../../helpers/screen-spy.ts";
 
 test("init does not message the screen", () => {
   const { screen } = makeSUT();
