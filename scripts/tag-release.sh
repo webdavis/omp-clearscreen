@@ -5,6 +5,17 @@ set -euo pipefail
 readonly optional_scope='(\([^)]*\))?'
 readonly breaking_change_pattern="^([a-z]+${optional_scope}!:|BREAKING[ -]CHANGE:)"
 readonly feature_pattern="^feat${optional_scope}:"
+readonly required_settings=(GH_TOKEN GITHUB_OUTPUT GITHUB_REPOSITORY RELEASE_SIGNING_KEY RUNNER_TEMP)
+
+stop_when_a_setting_is_missing() {
+  local setting
+  for setting in "${required_settings[@]}"; do
+    if [[ -z ${!setting:-} ]]; then
+      echo "$setting is not set" >&2
+      exit 2
+    fi
+  done
+}
 
 last_release_tag() {
   git describe --tags --abbrev=0 2>/dev/null || true
@@ -67,6 +78,7 @@ report_the_tag_to_the_workflow() {
 
 main() {
   local last_tag commits bump tag key_file
+  stop_when_a_setting_is_missing
   last_tag="$(last_release_tag)"
   commits="$(commit_messages_since "$last_tag")"
   bump="$(version_bump_for "$commits")"
