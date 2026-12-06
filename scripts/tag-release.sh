@@ -17,6 +17,17 @@ stop_when_a_setting_is_missing() {
   done
 }
 
+history_is_incomplete() {
+  [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]
+}
+
+stop_when_the_history_is_incomplete() {
+  if history_is_incomplete; then
+    echo "The checkout is shallow, so the commits since the last release are unknown. Fetch the full history." >&2
+    exit 2
+  fi
+}
+
 last_release_tag() {
   git describe --tags --abbrev=0 2>/dev/null || true
 }
@@ -79,6 +90,7 @@ report_the_tag_to_the_workflow() {
 main() {
   local last_tag commits bump tag key_file
   stop_when_a_setting_is_missing
+  stop_when_the_history_is_incomplete
   last_tag="$(last_release_tag)"
   commits="$(commit_messages_since "$last_tag")"
   bump="$(version_bump_for "$commits")"
