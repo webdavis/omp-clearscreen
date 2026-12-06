@@ -5,7 +5,7 @@ set -euo pipefail
 readonly optional_scope='(\([^)]*\))?'
 readonly breaking_change_pattern="^([a-z]+${optional_scope}!:|BREAKING[ -]CHANGE:)"
 readonly feature_pattern="^feat${optional_scope}:"
-readonly required_settings=(GH_TOKEN GITHUB_OUTPUT GITHUB_REPOSITORY RELEASE_SIGNING_KEY RUNNER_TEMP)
+readonly required_settings=(GH_TOKEN GITHUB_OUTPUT RELEASE_SIGNING_KEY RUNNER_TEMP)
 readonly version_tags='v[0-9]*'
 
 stop_when_a_setting_is_missing() {
@@ -78,9 +78,13 @@ tag_the_version_commit() {
   git tag --sign --message "$tag" "$tag"
 }
 
+let_git_use_the_github_token() {
+  gh auth setup-git
+}
+
 push_the_commit_and_the_tag_atomically() {
   local tag="$1"
-  git push --atomic "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY" HEAD:main "$tag"
+  git push --atomic origin HEAD:main "$tag"
 }
 
 report_the_tag_to_the_workflow() {
@@ -102,6 +106,7 @@ main() {
   use_the_signing_key_in "$key_file"
   commit_the_version "$tag"
   tag_the_version_commit "$tag"
+  let_git_use_the_github_token
   push_the_commit_and_the_tag_atomically "$tag"
   report_the_tag_to_the_workflow "$tag"
 }
