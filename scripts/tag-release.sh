@@ -6,6 +6,7 @@ readonly optional_scope='(\([^)]*\))?'
 readonly breaking_change_pattern="^([a-z]+${optional_scope}!:|BREAKING[ -]CHANGE:)"
 readonly feature_pattern="^feat${optional_scope}:"
 readonly required_settings=(GH_TOKEN GITHUB_OUTPUT GITHUB_REPOSITORY RELEASE_SIGNING_KEY RUNNER_TEMP)
+readonly version_tags='v[0-9]*'
 
 stop_when_a_setting_is_missing() {
   local setting
@@ -29,7 +30,7 @@ stop_when_the_history_is_incomplete() {
 }
 
 last_release_tag() {
-  git describe --tags --abbrev=0 2>/dev/null || true
+  git describe --tags --match "$version_tags" --abbrev=0 2>/dev/null || true
 }
 
 commit_messages_since() {
