@@ -48,8 +48,20 @@ You can also set the key in your `~/.omp/plugins/omp-plugins.lock.json` file:
 
 ## Develop
 
+### Setup
+
+Run this once after cloning:
+
 ```bash
-bun install                # installs the dependencies in package.json
+bun run setup
+```
+
+It installs the dependencies, installs the linters for the GitHub Actions workflows and the shell scripts with
+Homebrew, and logs you in to GitHub if you are not already, so zizmor can call the GitHub API as CI does.
+
+### Commands
+
+```bash
 bun test                   # runs all the tests
 bun test test/unit         # runs the unit tests, which load nothing from omp
 bun test test/integration  # runs the integration tests, which use a fake omp
@@ -60,24 +72,6 @@ bun run format:check       # checks the format and changes no file
 bun run verify             # runs the CI checks: the tests, the type-checker and the format check
 bun run workflows:check    # runs actionlint and zizmor on the GitHub Actions workflows
 bun run scripts:check      # runs shellcheck and shfmt on the shell scripts
-```
-
-`workflows:check` needs `actionlint` and `zizmor`. They are separate programs, not dependencies. Install them:
-
-```bash
-brew install actionlint zizmor
-```
-
-`workflows:check` also needs a `gh` login. Then zizmor can do the audits that call the GitHub API, as CI does. Log in:
-
-```bash
-gh auth login
-```
-
-`scripts:check` needs `shellcheck` and `shfmt`. They are separate programs, not dependencies. Install them:
-
-```bash
-brew install shellcheck shfmt
 ```
 
 ## Versions
