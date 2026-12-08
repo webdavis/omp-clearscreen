@@ -1,6 +1,6 @@
 {
   "name": "@webdavis/omp-clearscreen",
-  "version": "0.2.5",
+  "version": "0.2.6",
   "description": "Clear omp's screen and keep the scrollback, the session and its context.",
   "keywords": [
     "omp",
