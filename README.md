@@ -15,7 +15,7 @@ again, scroll up.
 
 ## Install
 
-```sh
+```bash
 omp plugin install npm:@webdavis/omp-clearscreen
 ```
 
@@ -32,7 +32,7 @@ Press `Ctrl+\`, or run `/clearscreen`.
 
 `Ctrl+\` is the default. To clear the screen with another key, set it and then start a new session or restart omp:
 
-```sh
+```bash
 omp plugin config set @webdavis/omp-clearscreen key ctrl+l
 ```
 
@@ -48,7 +48,7 @@ You can also set the key in your `~/.omp/plugins/omp-plugins.lock.json` file:
 
 ## Develop
 
-```sh
+```bash
 bun install                # installs the dependencies in package.json
 bun test                   # runs all the tests
 bun test test/unit         # runs the unit tests, which load nothing from omp
@@ -64,19 +64,19 @@ bun run scripts:check      # runs shellcheck and shfmt on the shell scripts
 
 `workflows:check` needs `actionlint` and `zizmor`. They are separate programs, not dependencies. Install them:
 
-```sh
+```bash
 brew install actionlint zizmor
 ```
 
 `workflows:check` also needs a `gh` login. Then zizmor can do the audits that call the GitHub API, as CI does. Log in:
 
-```sh
+```bash
 gh auth login
 ```
 
 `scripts:check` needs `shellcheck` and `shfmt`. They are separate programs, not dependencies. Install them:
 
-```sh
+```bash
 brew install shellcheck shfmt
 ```
 
